@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
-import TopBar from '@/components/TopBar'
 import { getServerSession } from 'next-auth'
 import { prisma } from '@/lib/prisma'
+import DashboardLayoutClient from '@/components/DashboardLayoutClient'
 
 export default async function DashboardLayout({
   children,
@@ -23,15 +23,13 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'var(--bg)' }}>
-      <TopBar user={{
-        display_name: profile.displayName || profile.email.split('@')[0] || 'Aluno',
-        xp: profile.xp || 0,
-        level: profile.level || 1
-      }} />
-      <main style={{ flex: 1, overflowY: 'auto' }}>
-        {children}
-      </main>
-    </div>
+    <DashboardLayoutClient user={{
+      display_name: profile.displayName || profile.email.split('@')[0] || 'Aluno',
+      xp: profile.xp || 0,
+      level: profile.level || 1,
+      role: profile.role
+    }}>
+      {children}
+    </DashboardLayoutClient>
   )
 }
