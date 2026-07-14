@@ -39,7 +39,7 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
       }
     })
 
-    // 3. Update User Profile XP
+    // 3. Update User Profile XP (Legacy Global XP)
     const newXp = user.xp + xpReward
     const newLevel = Math.floor(newXp / 500) + 1
 
@@ -47,6 +47,26 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
       where: { id: user.id },
       data: { xp: newXp, level: newLevel }
     })
+
+    // 4. Update Course (Area) XP for isolated Ranking
+    const labContext = await prisma.lab.findUnique({
+      where: { id: labId },
+      include: {
+        module: {
+          include: {
+            track: true
+          }
+        }
+      }
+    })
+
+    const areaId = labContext?.module?.track?.areaId
+    if (areaId) {
+      await prisma.enrollment.updateMany({
+        where: { userId: user.id, areaId },
+        data: { xp: { increment: xpReward } }
+      })
+    }
 
     revalidatePath('/dashboard')
     return { success: true, xpEarned: xpReward }

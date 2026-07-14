@@ -38,6 +38,10 @@ export default async function AdminLayout({
             <Waypoints size={18} />
             Trilhas (Domínios)
           </Link>
+          <Link href="/admin/enrollments" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s' }}>
+            <Users size={18} />
+            Inscrições nos Cursos
+          </Link>
           <Link href="/admin/modules" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s' }}>
             <Book size={18} />
             Módulos (Aulas)
