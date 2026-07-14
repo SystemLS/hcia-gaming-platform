@@ -7,17 +7,22 @@ export default async function ExamPage() {
   const session = await getServerSession()
   if (!session?.user?.email) redirect('/')
 
-  // Fetch a random pool of 60 questions for the HCIA exam simulation
-  // Since Prisma doesn't have a native random function that works across all DBs easily, 
-  // we fetch all and slice, or we can use raw SQL. For speed locally, we fetch all and shuffle.
+  // Busca apenas as perguntas da trilha oficial de exame
   const allQuizzes = await prisma.quiz.findMany({
+    where: {
+      module: {
+        track: {
+          slug: 'simulador-oficial-hcia'
+        }
+      }
+    },
     include: { options: true }
   })
 
-  // Shuffle and pick up to 60 questions
+  // Embaralha e pega as 25
   // eslint-disable-next-line
   const shuffled = allQuizzes.sort(() => 0.5 - Math.random())
-  const selectedQuizzes = shuffled.slice(0, 60).map(q => ({
+  const selectedQuizzes = shuffled.slice(0, 25).map(q => ({
     id: q.id,
     question: q.question,
     options: q.options.map(o => ({

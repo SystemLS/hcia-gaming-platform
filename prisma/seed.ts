@@ -1,17 +1,10 @@
-import { Pool } from 'pg'
-import { PrismaPg } from '@prisma/adapter-pg'
-import { PrismaClient } from '@prisma/client'
-
+import 'dotenv/config'
+import { prisma } from '../src/lib/prisma'
 import { track1 } from './data/track1'
 import { track2 } from './data/track2'
 import { track3 } from './data/track3'
 import { track4 } from './data/track4'
 import { track5 } from './data/track5'
-
-const connectionString = process.env.DATABASE_URL
-const pool = new Pool({ connectionString })
-const adapter = new PrismaPg(pool)
-const prisma = new PrismaClient({ adapter })
 
 async function main() {
   console.log('Cleaning up existing curriculum data...')
