@@ -8,7 +8,7 @@ import { track3 } from './data/track3'
 import { track4 } from './data/track4'
 import { track5 } from './data/track5'
 
-const connectionString = "postgresql://postgres:@localhost:5432/hcia_gaming?schema=public"
+const connectionString = process.env.DATABASE_URL
 const pool = new Pool({ connectionString })
 const adapter = new PrismaPg(pool)
 const prisma = new PrismaClient({ adapter })
