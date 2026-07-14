@@ -128,8 +128,10 @@ function AuthContent() {
 
             {role === 'teacher' && (
               <div className={styles.inputGroup}>
-                <label className={styles.label} htmlFor="accessCode">Código de Acesso (Professor)</label>
-                <input type="password" id="accessCode" name="accessCode" className={styles.input} placeholder="HCIA-XXXX-XXXX" required={role === 'teacher'} />
+                <label className={styles.label} style={{ color: 'var(--gold)' }}>Atenção Professor</label>
+                <div style={{ background: 'rgba(255, 215, 0, 0.1)', border: '1px solid var(--gold)', padding: '1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text2)', fontSize: '0.85rem', lineHeight: 1.5 }}>
+                  A tua conta será criada com o estado <strong>Pendente</strong>. Terás de aguardar a aprovação do Super Administrador do sistema para poderes aceder ao Painel e criar os teus cursos.
+                </div>
               </div>
             )}
 

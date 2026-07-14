@@ -14,12 +14,29 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
 
   if (!user) return { success: false, error: 'User not found' }
 
-  // Forçar conversão estrita de tipos para impedir falhas na BD
-  const safeXpReward = Number(xpReward) || 0
+  // 1. Fetch real lab data from Database (Parameter Tampering Protection)
+  const labContext = await prisma.lab.findUnique({
+    where: { id: labId },
+    include: {
+      module: {
+        include: { track: true }
+      }
+    }
+  })
+
+  if (!labContext) return { success: false, error: 'Laboratório inválido' }
+
   const safeHintsUsed = Number(hintsUsed) || 0
   const safeTimeTaken = Number(timeTaken) || 0
+  
+  // A VULNERABILIDADE ESTAVA AQUI: Ignorar xpReward do cliente, usar o labContext.xpReward!
+  const trueXpReward = Number(labContext.xpReward) || 0
 
-  // 1. Check if user already completed this lab to prevent duplicate XP farming
+  if (user.role === 'teacher') {
+    return { success: true, xpEarned: 0 }
+  }
+
+  // 2. Check if user already completed this lab to prevent duplicate XP farming
   const existingProgress = await prisma.userLab.findUnique({
     where: {
       userId_labId: {
@@ -33,7 +50,7 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
     return { success: true, alreadyCompleted: true }
   }
 
-  // 2. Insert into user_labs
+  // 3. Insert into user_labs
   try {
     await prisma.userLab.create({
       data: {
@@ -44,8 +61,8 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
       }
     })
 
-    // 3. Update User Profile XP (Legacy Global XP)
-    const newXp = user.xp + safeXpReward
+    // 4. Update User Profile XP (Legacy Global XP)
+    const newXp = user.xp + trueXpReward
     const newLevel = Math.floor(newXp / 500) + 1
 
     await prisma.user.update({
@@ -53,29 +70,18 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
       data: { xp: newXp, level: newLevel }
     })
 
-    // 4. Update Course (Area) XP for isolated Ranking
-    const labContext = await prisma.lab.findUnique({
-      where: { id: labId },
-      include: {
-        module: {
-          include: {
-            track: true
-          }
-        }
-      }
-    })
-
-    const areaId = labContext?.module?.track?.areaId
+    // 5. Update Course (Area) XP for isolated Ranking
+    const areaId = labContext.module?.track?.areaId
 
     if (areaId) {
       await prisma.enrollment.updateMany({
         where: { userId: user.id, areaId },
-        data: { xp: { increment: safeXpReward } }
+        data: { xp: { increment: trueXpReward } }
       })
     }
 
     revalidatePath('/dashboard')
-    return { success: true, xpEarned: safeXpReward }
+    return { success: true, xpEarned: trueXpReward }
   } catch (error) {
     console.error('Error saving lab progress:', error)
     return { success: false, error: 'Falha ao guardar progresso' }

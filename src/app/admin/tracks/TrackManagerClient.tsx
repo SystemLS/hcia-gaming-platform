@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { createTrack, deleteTrack } from './actions'
-import { Plus, Trash2, Loader2 } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 
 export default function TrackManagerClient({ tracks }: { tracks: any[] }) {
   const [loading, setLoading] = useState<string | null>(null)

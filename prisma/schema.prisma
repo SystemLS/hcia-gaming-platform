@@ -21,6 +21,7 @@ model User {
   userQuizzes  UserQuiz[]
   examSessions ExamSession[]
   enrollments  Enrollment[]
+  authoredAreas Area[] @relation("AreaAuthor")
 }
 
 model Area {
@@ -31,6 +32,9 @@ model Area {
   color       String?       @default("#40c4ff")
   isActive    Boolean       @default(true)
   createdAt   DateTime      @default(now())
+
+  authorId    String?
+  author      User?   @relation("AreaAuthor", fields: [authorId], references: [id], onDelete: SetNull)
 
   tracks      Track[]
   enrollments Enrollment[]

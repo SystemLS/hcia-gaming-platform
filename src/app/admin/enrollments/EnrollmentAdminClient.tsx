@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { updateEnrollmentStatus } from './actions'
-import { CheckCircle, XCircle, Trash2 } from 'lucide-react'
+import { CheckCircle, XCircle } from 'lucide-react'
 
 export default function EnrollmentAdminClient({ enrollments }: { enrollments: any[] }) {
   const [loading, setLoading] = useState<string | null>(null)

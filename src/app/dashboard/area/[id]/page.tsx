@@ -13,13 +13,15 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
   const user = await prisma.user.findUnique({ where: { email: session.user.email as string } })
   if (!user) redirect('/')
 
-  // 1. Verify Enrollment
+  // 1. Verify Enrollment (Bypass for Teachers)
   const enrollment = await prisma.enrollment.findUnique({
     where: { userId_areaId: { userId: user.id, areaId: id } }
   })
 
-  if (!enrollment || enrollment.status !== 'APPROVED') {
-    redirect('/dashboard') // Acesso negado
+  if (user.role !== 'teacher') {
+    if (!enrollment || enrollment.status !== 'APPROVED') {
+      redirect('/dashboard') // Acesso negado
+    }
   }
 
   // 2. Fetch Area and Tracks

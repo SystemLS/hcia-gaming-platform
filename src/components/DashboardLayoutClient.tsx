@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import Sidebar from '@/components/Sidebar'
 import TopBar from '@/components/TopBar'
+import SidebarOverlay from '@/components/SidebarOverlay'
 
 interface DashboardLayoutClientProps {
   children: React.ReactNode
@@ -33,6 +34,7 @@ export default function DashboardLayoutClient({ children, user }: DashboardLayou
 
   return (
     <div style={{ display: 'flex', height: '100vh', backgroundColor: 'var(--bg)', overflow: 'hidden' }}>
+      <SidebarOverlay />
       <Sidebar user={user} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <TopBar user={user} isLabView={false} />

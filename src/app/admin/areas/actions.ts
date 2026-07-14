@@ -11,18 +11,20 @@ async function checkAdmin() {
   const user = await prisma.user.findUnique({
     where: { email: session.user.email as string }
   })
-  if (user?.role !== 'teacher') throw new Error('Não autorizado')
+  if (user?.role !== 'teacher' && user?.role !== 'admin') throw new Error('Não autorizado')
+  return user
 }
 
 export async function createArea(data: { title: string, slug: string, description: string, color: string }) {
-  await checkAdmin()
+  const user = await checkAdmin()
   
   await prisma.area.create({
     data: {
       title: data.title,
       slug: data.slug,
       description: data.description,
-      color: data.color || '#40c4ff'
+      color: data.color || '#40c4ff',
+      authorId: user.id
     }
   })
 

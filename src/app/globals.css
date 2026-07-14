@@ -149,7 +149,7 @@ button {
 
 .grid-responsive {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
 }
 
@@ -164,21 +164,31 @@ button {
   }
   
   .app-sidebar {
-    width: 100% !important;
-    height: auto !important;
-    border-right: none !important;
-    border-bottom: 1px solid var(--border) !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh !important;
+    width: 280px !important;
+    z-index: 1000 !important;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0 12px rgba(0,0,0,0.5);
+  }
+  
+  body.sidebar-open .app-sidebar {
+    transform: translateX(0);
   }
   
   .app-sidebar-nav {
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    padding: 1rem !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 1.5rem 1rem !important;
   }
   
-  .app-sidebar-nav a {
-    white-space: nowrap;
+  .mobile-sidebar-toggle {
+    display: flex !important;
   }
 
   .padding-responsive {
@@ -193,4 +203,8 @@ button {
   /* Ajustes gerais de texto para mobile */
   h1 { font-size: 1.8rem !important; }
   h2 { font-size: 1.4rem !important; }
+}
+
+.mobile-sidebar-toggle {
+  display: none;
 }

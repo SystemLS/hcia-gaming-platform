@@ -70,7 +70,13 @@ export default async function DashboardPage() {
                 </div>
               </div>
               <div style={{ padding: '0 2rem 2rem 2rem' }}>
-                <AreaEnrollmentClient areaId={area.id} status={enrollment?.status} />
+                {user?.role === 'teacher' ? (
+                  <Link href={`/dashboard/area/${area.id}`} style={{ display: 'block', background: 'var(--blue)', color: '#fff', textAlign: 'center', padding: '0.8rem', borderRadius: 'var(--radius-sm)', fontWeight: 'bold', textDecoration: 'none' }}>
+                    Entrar no Curso (Modo Professor)
+                  </Link>
+                ) : (
+                  <AreaEnrollmentClient areaId={area.id} status={enrollment?.status} />
+                )}
               </div>
             </div>
           )

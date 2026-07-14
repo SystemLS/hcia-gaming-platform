@@ -3,8 +3,21 @@ import { Waypoints } from 'lucide-react'
 import MarketplaceControls from './MarketplaceControls'
 import TrackManagerClient from './TrackManagerClient'
 
+import { getServerSession } from 'next-auth'
+import { redirect } from 'next/navigation'
+
 export default async function AdminTracksPage() {
+  const session = await getServerSession()
+  if (!session?.user?.email) redirect('/')
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email as string }
+  })
+
+  const whereClause = user?.role === 'admin' ? {} : { area: { authorId: user?.id } }
+
   const tracks = await prisma.track.findMany({
+    where: whereClause,
     orderBy: { orderIndex: 'asc' }
   })
 

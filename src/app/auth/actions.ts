@@ -1,13 +1,13 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
 
 // Login is now handled by next-auth on the client side,
 // but we keep a placeholder or just remove it.
-export async function login(formData: FormData) {
+export async function login() {
   // Not used anymore. NextAuth signIn is used on client side.
 }
 
@@ -16,12 +16,8 @@ export async function register(formData: FormData) {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
   const role = formData.get('role') as string
-  const accessCode = formData.get('accessCode') as string
 
-  // Security Check for Teacher Role
-  if (role === 'teacher' && accessCode !== 'HCIA-PROF-2026') {
-    redirect('/?view=register&error=Código+de+Acesso+de+Professor+Inválido')
-  }
+  // Removido o bloqueio por código estático. Professores agora vão para aprovação.
 
   try {
     // Check if user exists
@@ -42,7 +38,7 @@ export async function register(formData: FormData) {
         email,
         passwordHash,
         displayName: name,
-        role: role === 'teacher' ? 'teacher' : 'student'
+        role: role === 'teacher' ? 'pending_teacher' : 'student'
       }
     })
   } catch (error: any) {
@@ -54,7 +50,7 @@ export async function register(formData: FormData) {
   redirect('/?msg=Conta+criada+com+sucesso.+Faça+login.')
 }
 
-export async function recoverPassword(formData: FormData) {
+export async function recoverPassword() {
   // TODO: Implement custom password recovery flow with Prisma/Nodemailer if needed.
   redirect('/?view=forgot&error=Recuperação+indisponível+temporariamente.')
 }

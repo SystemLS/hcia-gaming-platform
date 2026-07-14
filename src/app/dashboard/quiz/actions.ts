@@ -14,6 +14,14 @@ export async function submitQuiz(moduleId: string, score: number, maxScore: numb
 
   if (!user) return { success: false, error: 'User not found' }
 
+  // Segurança de Prevenção de Abuso: Garantir que o score não é injetado infinitamente
+  const safeMaxScore = Number(maxScore) || 100
+  const safeScore = Math.min(Number(score) || 0, safeMaxScore)
+
+  if (user.role === 'teacher') {
+    return { success: true, xpEarned: 0 }
+  }
+
   // 1. Check if user already completed this quiz
   const existingProgress = await prisma.userQuiz.findUnique({
     where: {
@@ -34,12 +42,12 @@ export async function submitQuiz(moduleId: string, score: number, maxScore: numb
       data: {
         userId: user.id,
         moduleId: moduleId,
-        score: score
+        score: safeScore
       }
     })
 
     // 3. Update User Profile XP (e.g. 10 XP per correct answer)
-    const xpReward = score * 10
+    const xpReward = safeScore * 10
     
     if (xpReward > 0) {
       const newXp = user.xp + xpReward

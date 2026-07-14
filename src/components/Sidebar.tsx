@@ -3,7 +3,8 @@
 import styles from './Sidebar.module.css'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Server, Compass, Trophy, FileText, User, Settings, GraduationCap, Waypoints, BookOpen, Users, Key } from 'lucide-react'
+import { Server, Compass, Trophy, FileText, User, GraduationCap, Waypoints, BookOpen, Users, Key, LogOut } from 'lucide-react'
+import { signOut } from 'next-auth/react'
 import { calculateLevelData } from '@/lib/levelLogic'
 
 interface SidebarProps {
@@ -101,6 +102,14 @@ export default function Sidebar({ user }: SidebarProps) {
           </Link>
         </nav>
       )}
+
+      {/* Logout Button no fundo */}
+      <div style={{ padding: '1.5rem', marginTop: isTeacher ? '0' : 'auto', borderTop: '1px solid var(--border)' }}>
+        <button onClick={() => signOut({ callbackUrl: '/' })} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', padding: '0.8rem', borderRadius: 'var(--radius-sm)', background: 'transparent', border: '1px solid var(--red)', color: 'var(--red)', fontWeight: 'bold', cursor: 'pointer' }}>
+          <LogOut size={18} />
+          Terminar Sessão
+        </button>
+      </div>
     </aside>
   )
 }

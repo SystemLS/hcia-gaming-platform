@@ -2,13 +2,28 @@ import { prisma } from '@/lib/prisma'
 import { Book } from 'lucide-react'
 import ModulesClient from './ModulesClient'
 
+import { getServerSession } from 'next-auth'
+import { redirect } from 'next/navigation'
+
 export default async function AdminModulesPage() {
+  const session = await getServerSession()
+  if (!session?.user?.email) redirect('/')
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email as string }
+  })
+
+  const whereClause = user?.role === 'admin' ? {} : { track: { area: { authorId: user?.id } } }
+  const trackWhereClause = user?.role === 'admin' ? {} : { area: { authorId: user?.id } }
+
   const modules = await prisma.module.findMany({
+    where: whereClause,
     orderBy: { orderIndex: 'asc' },
     include: { track: true }
   })
 
   const tracks = await prisma.track.findMany({
+    where: trackWhereClause,
     orderBy: { orderIndex: 'asc' }
   })
 

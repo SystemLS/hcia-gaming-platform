@@ -1,9 +1,22 @@
 import { prisma } from '@/lib/prisma'
 import { GraduationCap } from 'lucide-react'
 import AreasClient from './AreasClient'
+import { getServerSession } from 'next-auth'
+import { redirect } from 'next/navigation'
 
 export default async function AreasAdminPage() {
+  const session = await getServerSession()
+  if (!session?.user?.email) redirect('/')
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email as string }
+  })
+
+  // Filtro Isolamento de Professores
+  const whereClause = user?.role === 'admin' ? {} : { authorId: user?.id }
+
   const areas = await prisma.area.findMany({
+    where: whereClause,
     orderBy: { createdAt: 'desc' },
     include: {
       _count: {

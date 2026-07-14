@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Server, LogOut, User } from 'lucide-react'
 import { signOut } from 'next-auth/react'
 import ThemeToggle from '@/components/ThemeToggle'
+import SidebarToggle from '@/components/SidebarToggle'
 
 interface TopBarProps {
   user: {
@@ -24,15 +25,19 @@ export default function TopBar({ user, isLabView = false }: TopBarProps) {
 
   return (
     <header className={styles.topbar} style={{ 
-      justifyContent: isLabView ? 'space-between' : 'flex-end',
+      justifyContent: 'space-between',
       borderBottom: '1px solid var(--border)'
     }}>
       
       {/* Mostrar Logótipo apenas se estiver no Laboratório (Sidebar oculta) */}
-      {isLabView && (
+      {isLabView ? (
         <div className={styles.left}>
           <Server className={styles.logo} />
           <span className={styles.title}>HCIA Academy</span>
+        </div>
+      ) : (
+        <div className="mobile-sidebar-toggle-wrapper">
+          <SidebarToggle />
         </div>
       )}
 

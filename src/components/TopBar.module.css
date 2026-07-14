@@ -127,5 +127,16 @@
 }
 
 .logoutBtn:hover {
-  background: rgba(255, 61, 87, 0.2);
+  background: var(--red);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .logoutBtn {
+    display: none !important;
+  }
+  
+  .playerChip {
+    display: none !important;
+  }
 }

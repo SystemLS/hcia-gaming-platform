@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Clock, Trophy, AlertTriangle, FileDown } from 'lucide-react'
+import { Clock, Trophy, FileDown } from 'lucide-react'
 import jsPDF from 'jspdf'
 import { completeExam } from './actions'
 
@@ -34,6 +34,7 @@ export default function ExamClient({ initialQuestions, userName }: { initialQues
       }, 1000)
     }
     return () => clearInterval(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, finished, timeLeft])
 
   const handleStart = () => setStarted(true)
