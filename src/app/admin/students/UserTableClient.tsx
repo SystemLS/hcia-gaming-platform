@@ -30,8 +30,9 @@ export default function UserTableClient({ users }: { users: any[] }) {
   }
 
   return (
-    <div style={{ background: 'var(--bg2)', borderRadius: 'var(--radius)', border: '1px solid var(--border)', overflow: 'hidden' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+    <div style={{ background: 'var(--bg2)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
+      <div className="table-responsive-wrapper">
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
         <thead>
           <tr style={{ background: 'rgba(0,0,0,0.2)', borderBottom: '1px solid var(--border)' }}>
             <th style={{ padding: '1rem 1.5rem', fontWeight: '600', color: 'var(--text2)' }}>Nome</th>
@@ -86,6 +87,7 @@ export default function UserTableClient({ users }: { users: any[] }) {
           )}
         </tbody>
       </table>
+      </div>
     </div>
   )
 }

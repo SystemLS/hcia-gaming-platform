@@ -21,15 +21,15 @@ export default async function AdminLayout({
   if (profile?.role !== 'teacher') redirect('/dashboard')
 
   return (
-    <div style={{ display: 'flex', height: '100vh', backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="app-layout" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       {/* Sidebar */}
-      <aside style={{ width: '260px', background: 'var(--bg2)', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column' }}>
+      <aside className="app-sidebar">
         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border)' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--blue)' }}>Admin Portal</h2>
           <p style={{ fontSize: '0.8rem', color: 'var(--text2)', marginTop: '0.2rem' }}>Prof. {profile.displayName || 'Admin'}</p>
         </div>
 
-        <nav style={{ flex: 1, padding: '1.5rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', overflowY: 'auto' }}>
+        <nav className="app-sidebar-nav">
           <Link href="/admin" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s', background: 'rgba(255,255,255,0.03)' }}>
             <LayoutDashboard size={18} />
             Visão Geral

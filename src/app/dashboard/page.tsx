@@ -31,8 +31,8 @@ export default async function DashboardPage() {
   ]
 
   return (
-    <div style={{ padding: '2.5rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
+    <div className="padding-responsive">
+      <div className="grid-responsive" style={{ marginBottom: '3rem' }}>
         <div style={{ background: 'var(--bg2)', padding: '2rem', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
           <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: 'var(--blue)' }}>Análise de Desempenho Global</h2>
           <RadarChartClient data={chartData} />
@@ -44,12 +44,6 @@ export default async function DashboardPage() {
             <p style={{ color: 'var(--text2)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>Testa os teus conhecimentos num ambiente real com cronómetro. Obtém o certificado PDF.</p>
             <Link href="/dashboard/exam" style={{ background: 'linear-gradient(135deg, var(--gold), var(--orange))', color: '#000', padding: '1rem', borderRadius: 'var(--radius-sm)', textAlign: 'center', fontWeight: 'bold', textTransform: 'uppercase', textDecoration: 'none' }}>Iniciar Exame</Link>
           </div>
-
-          <div style={{ background: 'var(--bg2)', padding: '2rem', borderRadius: 'var(--radius)', border: '1px solid var(--border)', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem', fontWeight: 'bold', color: 'var(--blue)' }}>Multiplayer Coop</h2>
-            <p style={{ color: 'var(--text2)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>Partilha o mesmo terminal com um colega em tempo real para resolver labs difíceis.</p>
-            <Link href="/dashboard/coop" style={{ background: 'var(--blue-dark)', color: 'var(--blue)', border: '1px solid var(--blue)', padding: '1rem', borderRadius: 'var(--radius-sm)', textAlign: 'center', fontWeight: 'bold', textTransform: 'uppercase', textDecoration: 'none' }}>Entrar no Lobby</Link>
-          </div>
         </div>
       </div>
 
@@ -58,7 +52,7 @@ export default async function DashboardPage() {
         <p style={{ color: 'var(--text2)', fontSize: '0.9rem' }}>Inscreve-te nos cursos para aceder ao material e competir no ranking.</p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
+      <div className="grid-responsive">
         {areas.map(area => {
           const enrollment = area.enrollments[0]
           return (

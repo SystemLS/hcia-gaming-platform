@@ -20,8 +20,6 @@ model User {
   userLabs     UserLab[]
   userQuizzes  UserQuiz[]
   examSessions ExamSession[]
-  hostedSessions CoopSession[] @relation("HostRelation")
-  guestSessions CoopSession[] @relation("GuestRelation")
   enrollments  Enrollment[]
 }
 
@@ -99,7 +97,6 @@ model Lab {
   module         Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   labSteps       LabStep[]
   userLabs       UserLab[]
-  coopSessions   CoopSession[]
 }
 
 model LabStep {
@@ -172,19 +169,4 @@ model ExamSession {
   completedAt DateTime?
 
   user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model CoopSession {
-  id          String        @id @default(uuid())
-  pinCode     String        @unique
-  labId       String
-  hostId      String
-  guestId     String?
-  stateJson   String        @default("{}") // Armazena histórico do terminal e passo atual
-  isActive    Boolean       @default(true)
-  createdAt   DateTime      @default(now())
-
-  lab         Lab           @relation(fields: [labId], references: [id], onDelete: Cascade)
-  host        User          @relation("HostRelation", fields: [hostId], references: [id], onDelete: Cascade)
-  guest       User?         @relation("GuestRelation", fields: [guestId], references: [id], onDelete: Cascade)
 }

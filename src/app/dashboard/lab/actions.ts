@@ -61,6 +61,7 @@ export async function completeLab(labId: string, xpReward: number, hintsUsed: nu
     })
 
     const areaId = labContext?.module?.track?.areaId
+
     if (areaId) {
       await prisma.enrollment.updateMany({
         where: { userId: user.id, areaId },
