@@ -48,7 +48,8 @@ export default async function LabPage({ params }: { params: Promise<{ id: string
       {/* Main Area: Terminal Client Component */}
       <div style={{ flex: 1, background: 'var(--bg)', padding: '2rem', display: 'flex', flexDirection: 'column' }}>
         <TerminalClient 
-          labId={lab.id} 
+          labId={lab.id}
+          moduleId={lab.moduleId}
           steps={lab.labSteps} 
           xpReward={lab.xpReward}
           type={lab.type}

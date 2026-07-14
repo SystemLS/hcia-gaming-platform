@@ -17,12 +17,13 @@ interface Step {
 
 interface TerminalClientProps {
   labId: string
+  moduleId: string
   steps: Step[]
   xpReward: number
   type?: string
 }
 
-export default function TerminalClient({ labId, steps, xpReward, type = 'VRP' }: TerminalClientProps) {
+export default function TerminalClient({ labId, moduleId, steps, xpReward, type = 'VRP' }: TerminalClientProps) {
   const router = useRouter()
   const [currentStepIdx, setCurrentStepIdx] = useState(0)
   const [history, setHistory] = useState<{ command: string; output: string; isError?: boolean }[]>([])
@@ -259,7 +260,7 @@ export default function TerminalClient({ labId, steps, xpReward, type = 'VRP' }:
           </div>
           
           <button 
-            onClick={() => router.push(`/dashboard/module/${steps[0]?.id || ''}`)} 
+            onClick={() => router.push(`/dashboard/module/${moduleId}`)} 
             disabled={completing}
             style={{
               background: 'linear-gradient(135deg, var(--green), #00b34a)',

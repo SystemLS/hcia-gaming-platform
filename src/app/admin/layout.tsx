@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Book, Terminal, Settings, LogOut, Users, Waypoints } from 'lucide-react'
+import { LayoutDashboard, Book, Terminal, Settings, LogOut, Users, Waypoints, GraduationCap } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import ThemeToggle from '@/components/ThemeToggle'
 
@@ -33,6 +33,10 @@ export default async function AdminLayout({
           <Link href="/admin" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s', background: 'rgba(255,255,255,0.03)' }}>
             <LayoutDashboard size={18} />
             Visão Geral
+          </Link>
+          <Link href="/admin/areas" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s' }}>
+            <GraduationCap size={18} />
+            Cursos (Áreas)
           </Link>
           <Link href="/admin/tracks" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 1rem', borderRadius: 'var(--radius-sm)', color: 'var(--text)', textDecoration: 'none', transition: 'background 0.2s' }}>
             <Waypoints size={18} />
