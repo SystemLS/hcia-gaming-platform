@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: hcia-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: hcia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - hcia-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hcia-nextjs
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://admin:adminpassword@db:5432/hcia_db?schema=public
+      - NEXTAUTH_SECRET=um_segredo_para_testes
+      - NEXTAUTH_URL=http://localhost:3000
+    depends_on:
+      - db
+    networks:
+      - hcia-network
+
+volumes:
+  pgdata:
+
+networks:
+  hcia-network:
+    driver: bridge
